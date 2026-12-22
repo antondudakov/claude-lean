@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "lean",
+  "description": "Anton's Claude Code workflow.",
+  "owner": { "name": "Anton Dudakov" },
+  "plugins": [
+    {
+      "name": "lean",
+      "description": "Idea to finished code: grill, plan with diagrams, spec, then cheap agents implement it.",
+      "source": "./"
+    }
+  ]
+}
