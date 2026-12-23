@@ -29,19 +29,21 @@ claude plugin install lean@lean
 
 No access from that machine? Copy this folder over and pass its path to `marketplace add`.
 
-Then let Claude write specs without asking each time, in `~/.claude/settings.json`:
+Start Claude Code and run `/lean:setup <a Confluence link>`. It checks the plugins, settings,
+Confluence access and cheap model that the flow relies on, then asks before it changes anything.
+It also turns on auto-update. Run it again whenever something seems off.
 
-```json
-{ "permissions": { "additionalDirectories": ["~/projects/specs"] } }
-```
+## Plugins
 
-Start with `claude --model opus --effort high`. To get later changes:
-`claude plugin marketplace update lean && claude plugin update lean@lean`.
-
-Works best with a `grilling` skill installed (mattpocock-skills has one); without
-it, the flow interviews you by its own short rules.
+| Plugin | Verdict | Why |
+|---|---|---|
+| mattpocock-skills | used | its `grilling` skill runs the interview |
+| ponytail | used | its hook gives every coding agent the least-code rules |
+| caveman | optional | it shortens chat; the flow neither needs it nor clashes with it |
+| superpowers and similar | in the way | they start their own planning on the same work |
 
 ## What to change where
 
 - Which model writes the code, and its effort: `agents/implementer.md`, `model` and `effort`
+- What setup checks, and the verdict on each plugin: `skills/setup/SKILL.md`
 - Where specs go, what the plan contains, when it stops: `skills/flow/SKILL.md`
